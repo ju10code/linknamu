@@ -8,17 +8,19 @@ type ProfileHeaderProps = {
 
 export default function ProfileHeader({ name, bio, imageSrc }: ProfileHeaderProps) {
   return (
-    <header className="flex flex-col items-center gap-3 text-center">
-      <Image
-        src={imageSrc}
-        alt={`${name} 프로필 사진`}
-        width={112}
-        height={112}
-        priority
-        className="h-28 w-28 rounded-full object-cover ring-2 ring-emerald-500"
-      />
-      <h1 className="mt-2 text-xl font-bold">{name}</h1>
-      <p className="text-sm text-zinc-600 dark:text-zinc-400">{bio}</p>
+    <header className="flex flex-col items-center gap-2 text-center">
+      <div className="rounded-full bg-white/70 p-1.5 shadow-[0_12px_32px_-8px_rgba(180,110,70,0.35),0_2px_6px_rgba(180,110,70,0.12)]">
+        <Image
+          src={imageSrc}
+          alt={`${name} 프로필 사진`}
+          width={112}
+          height={112}
+          priority
+          className="h-28 w-28 rounded-full object-cover"
+        />
+      </div>
+      <h1 className="mt-4 text-2xl font-bold tracking-tight">{name}</h1>
+      <p className="max-w-xs text-[15px] leading-relaxed text-[#7a6559]">{bio}</p>
     </header>
   );
 }
